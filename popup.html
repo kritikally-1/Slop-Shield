@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 320px; padding: 14px; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="28" height="28" alt="">
+    <div><h1>Slop Shield</h1><div class="sub">AI slop detector &amp; blocker</div></div>
+    <label class="switch" title="Turn Slop Shield on/off"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+
+  <section id="page" class="card"><div class="muted">Checking this page…</div></section>
+
+  <section class="card">
+    <div class="row"><span>▶️ YouTube</span><label class="switch"><input type="checkbox" id="youtube"><span></span></label></div>
+    <div class="row"><span>🌐 Rest of the web</span><label class="switch"><input type="checkbox" id="web"><span></span></label></div>
+    <div class="row"><span>⏭ Auto-skip slop Shorts</span><label class="switch"><input type="checkbox" id="skipShorts"><span></span></label></div>
+    <div class="row">
+      <span>Detected videos</span>
+      <select id="ytHeuristicAction"><option value="blur">Blur</option><option value="hide">Hide</option><option value="label">Label only</option></select>
+    </div>
+    <div class="row">
+      <span>AI-written pages</span>
+      <select id="webAction"><option value="badge">Show badge</option><option value="blur">Badge + blur</option><option value="off">Off</option></select>
+    </div>
+    <div class="row col">
+      <span>Text sensitivity <b id="thVal"></b></span>
+      <input type="range" id="textThreshold" min="30" max="90" step="5">
+      <div class="hint">Lower = flags more (and more false alarms)</div>
+    </div>
+  </section>
+
+  <section class="card stats" id="stats"></section>
+
+  <footer><a href="#" id="opts">Blocklists &amp; settings →</a></footer>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

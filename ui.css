@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --bg: #f6f7fb; --card: #fff; --fg: #15171c; --muted: #6b7280; --line: #e5e7eb; --acc: #7c5cff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1115; --card: #171a21; --fg: #e8eaf0; --muted: #9aa1ae; --line: #262b35; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+h1 { font-size: 15px; margin: 0; } h2 { font-size: 14px; margin: 0 0 6px; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+header > div { flex: 1; }
+.sub, .muted, .hint { color: var(--muted); font-size: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; }
+.row.col { flex-direction: column; align-items: stretch; }
+select, input[type=text], textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
+input[type=range] { width: 100%; accent-color: var(--acc); }
+button { font: inherit; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; background: var(--line); color: var(--fg); }
+button.p { background: var(--acc); color: #fff; }
+a { color: var(--acc); text-decoration: none; }
+footer { text-align: center; padding-top: 2px; }
+.switch { position: relative; width: 34px; height: 20px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; background: #9ca3af; border-radius: 20px; transition: .15s; cursor: pointer; }
+.switch span:before { content: ""; position: absolute; width: 14px; height: 14px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; }
+.switch input:checked + span { background: var(--acc); }
+.switch input:checked + span:before { transform: translateX(14px); }
+.score { font: 700 26px/1 system-ui, sans-serif; }
+.tags span { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin: 3px 3px 0 0; font-size: 11px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 4px; }
+.stats b { display: block; font-size: 16px; }
+.stats span { color: var(--muted); font-size: 11px; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Slop Shield — settings</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  textarea { width: 100%; min-height: 130px; font: 12px/1.5 ui-monospace, Consolas, monospace; resize: vertical; }
+  .card h2 { display: flex; justify-content: space-between; align-items: center; }
+  .count { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .saved { color: #30a46c; margin-left: 8px; font-size: 12px; }
+  .row select { min-width: 150px; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="36" height="36" alt="">
+    <div><h1 style="font-size:20px">Slop Shield settings</h1><div class="sub">One entry per line. Changes apply to open tabs immediately after saving.</div></div>
+  </header>
+
+  <section class="card">
+    <h2>Behaviour</h2>
+    <div class="row"><span>Videos from channels <b>you blocked</b></span>
+      <select id="ytBlockedAction"><option value="hide">Hide</option><option value="blur">Blur</option><option value="label">Label only</option></select></div>
+    <div class="row"><span>Videos <b>detected</b> as slop (titles, hashtags, learned channels)</span>
+      <select id="ytHeuristicAction"><option value="blur">Blur</option><option value="hide">Hide</option><option value="label">Label only</option></select></div>
+    <div class="row"><span>Learn channels from YouTube’s “Altered or synthetic content” label</span><label class="switch"><input type="checkbox" id="autoLearn"><span></span></label></div>
+    <div class="row"><span>Auto-skip slop in the Shorts player</span><label class="switch"><input type="checkbox" id="skipShorts"><span></span></label></div>
+    <div class="row"><span>Hide blocklisted sites in search results (Google, Bing, DuckDuckGo, Brave, Startpage)</span><label class="switch"><input type="checkbox" id="filterSearch"><span></span></label></div>
+    <div class="row"><span>Also full-page block sites that are only on subscribed lists</span><label class="switch"><input type="checkbox" id="blockSubscribedSites"><span></span></label></div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h2>🚫 Blocked YouTube channels <span class="count" id="c-blockedChannels"></span></h2>
+      <textarea id="blockedChannels" placeholder="@somechannel&#10;https://www.youtube.com/@another&#10;UCxxxxxxxxxxxxxxxx"></textarea></section>
+    <section class="card"><h2>✅ Allowed channels (never flagged) <span class="count" id="c-allowedChannels"></span></h2>
+      <textarea id="allowedChannels" placeholder="@3blue1brown"></textarea></section>
+    <section class="card"><h2>🧠 Learned from YouTube labels <span class="count" id="c-learnedChannels"></span></h2>
+      <textarea id="learnedChannels"></textarea>
+      <div class="hint">Channels that uploaded a video YouTube marked “Altered or synthetic content”. Their videos get the “detected” treatment.</div></section>
+    <section class="card"><h2>💬 Your own slop phrases <span class="count" id="c-customPhrases"></span></h2>
+      <textarea id="customPhrases" placeholder="rich tapestry&#10;skibidi ai"></textarea>
+      <div class="hint">Matched in video titles (flags on its own) and in page text (adds to the score).</div></section>
+    <section class="card"><h2>🛑 Blocked sites <span class="count" id="c-blockedDomains"></span></h2>
+      <textarea id="blockedDomains" placeholder="example-content-farm.com"></textarea>
+      <div class="hint">Full-page block + hidden in search. Tip: right-click any link → “Block this link’s site as AI slop”.</div></section>
+    <section class="card"><h2>✅ Allowed sites <span class="count" id="c-allowedDomains"></span></h2>
+      <textarea id="allowedDomains"></textarea>
+      <div class="hint">Never scanned or blocked.</div></section>
+  </div>
+
+  <section class="card">
+    <h2>📥 Subscribed blocklists <span class="count" id="subInfo"></span></h2>
+    <textarea id="subscriptions" style="min-height:70px"></textarea>
+    <div class="hint">URLs of uBlacklist, uBlock (<code>||site^</code>), hosts-file or plain-domain lists. Refreshed daily. The default is the community “HUGE AI Blocklist” of sites full of AI images.</div>
+    <div class="btns"><button id="refresh">Update lists now</button><span id="refreshMsg" class="hint"></span></div>
+  </section>
+
+  <div class="btns"><button class="p" id="save">Save</button><button id="export">Export settings</button><button id="import">Import…</button><span id="saved" class="saved"></span></div>
+  <input type="file" id="file" accept=".json" hidden>
+<script src="shared.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
